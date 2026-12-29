@@ -1,62 +1,91 @@
 <p align="center">
-  <img src="docs/assets/cv-deployment-cover.png" alt="a real CV Deployment skill — 真正实用的CV部署工程skill。从环境配置、依赖编译、视频接入到服务部署；工程经验来自 LMIXR/helpfile。" width="100%">
+  <img src="docs/assets/cv-deployment-cover.png" alt="Cover for vision-pipeline-kit: computer vision deployment skill for agents" width="100%">
 </p>
 
-<h1 align="center">a real CV Deployment skill</h1>
+<h1 align="center">vision-pipeline-kit</h1>
 
-<p align="center"><strong>真正实用的CV部署工程skill</strong></p>
-
-<p align="center">
-  <strong>简体中文</strong> · <a href="README.en.md">English</a>
-</p>
+<p align="center">A deployment skill that helps AI agents set up computer vision environments, build dependencies, connect video sources, and deploy services.</p>
 
 <p align="center">
-  让 agent 把工程经验用在具体环境里：配环境、编依赖、接视频、做部署。
-</p>
-
-<p align="center">
-  <a href="#开始使用">开始使用</a> ·
-  <a href="#能做什么">能做什么</a> ·
-  <a href="cv-deployment-skills/cv-deploy/SKILL.md">阅读 Skill</a> ·
-  <a href="https://github.com/LMIXR/helpfile">经验来源：helpfile</a>
+  <img src="https://img.shields.io/github/stars/Oscar-M-Quintana/vision-pipeline-kit?style=social" alt="GitHub stars">
+  <img src="https://img.shields.io/github/last-commit/Oscar-M-Quintana/vision-pipeline-kit" alt="Last commit">
+  <img src="https://img.shields.io/github/issues/Oscar-M-Quintana/vision-pipeline-kit" alt="Open issues">
 </p>
 
 ---
 
-## 从工程经验到 agent 行动
+## Introduction
 
-**本项目的工程经验来自 [LMIXR/helpfile](https://github.com/LMIXR/helpfile)。**
+`vision-pipeline-kit` packages practical computer vision deployment experience as a reusable agent skill, named `$cv-deploy`. The skill guides an agent through the work of getting a vision system running on a real machine: configuring the environment, compiling dependencies, connecting video streams, and packaging or deploying services.
 
-helpfile 记录了 CV 工程落地中的环境配置、依赖编译、视频接入与部署经验。本项目将这些经验整理成 `$cv-deploy`：agent 先识别目标平台和项目约束，再按任务读取资料、选择方案，并在授权范围内执行操作。
+The skill is designed to check the target platform and project constraints first, then read the relevant reference material, choose an approach, and carry out operations within the scope the user has authorized. Historical versions, applicability conditions, and troubleshooting clues are kept together so that an agent can judge whether a given experience fits the current system before generating commands or configuration.
 
-历史版本、适用条件和排错线索一起保留。遇到不同系统、架构或依赖版本时，skill 引导 agent 先判断经验是否适用，再生成当前项目需要的命令和配置。
+## Table of Contents
 
-## 能做什么
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Quick start and installation](#quick-start-and-installation)
+- [Usage](#usage)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+- [Provenance and credits](#provenance-and-credits)
 
-| 环节 | 典型任务 | 经验指南 |
+## What it does
+
+The skill covers four stages of a deployment, plus supporting services and tools:
+
+| Stage | Typical tasks | Reference guide |
 | --- | --- | --- |
-| **01 · 环境配置** | Ubuntu / Jetson、NVIDIA、CUDA、网络与离线安装 | [环境与平台](cv-deployment-skills/cv-deploy/references/platforms.md) |
-| **02 · 依赖编译** | OpenCV、Qt、推理框架、C++ 库、Python 与 ABI | [依赖编译](cv-deployment-skills/cv-deploy/references/build.md) |
-| **03 · 视频接入** | FFmpeg、GStreamer、RTSP、ONVIF、GB28181 | [视频接入](cv-deployment-skills/cv-deploy/references/video.md) |
-| **04 · 工程部署** | 动态库与插件打包、systemd、Windows 服务、Docker | [打包与部署](cv-deployment-skills/cv-deploy/references/deployment.md) |
-| **配套服务** | MySQL、MongoDB、Redis、MinIO、Kafka、Tomcat | [数据与消息服务](cv-deployment-skills/cv-deploy/references/services.md) |
-| **配套工具** | Ansible、Jenkins、Jitsi、移动端与其他工具 | [工具指南](cv-deployment-skills/cv-deploy/references/tools.md) |
+| 01 Environment setup | Ubuntu and Jetson, NVIDIA, CUDA, networking, offline installation | [platforms.md](.agents/skills/cv-deploy/references/platforms.md) |
+| 02 Dependency builds | OpenCV, Qt, inference frameworks, C++ libraries, Python and ABI | [build.md](.agents/skills/cv-deploy/references/build.md) |
+| 03 Video ingest | FFmpeg, GStreamer, RTSP, ONVIF, GB28181 | [video.md](.agents/skills/cv-deploy/references/video.md) |
+| 04 Deployment | Shared library and plugin packaging, systemd, Windows services, Docker | [deployment.md](.agents/skills/cv-deploy/references/deployment.md) |
+| Supporting services | MySQL, MongoDB, Redis, MinIO, Kafka, Tomcat | [services.md](.agents/skills/cv-deploy/references/services.md) |
+| Supporting tools | Ansible, Jenkins, Jitsi, mobile and other tools | [tools.md](.agents/skills/cv-deploy/references/tools.md) |
 
-资料涉及 **Ubuntu、CentOS、Windows、macOS、Jetson、树莓派、RK3399**，以及 Android / iOS 的部分配套工具。不同平台的经验深度不同，具体边界在指南中说明。
+The reference material covers Ubuntu, CentOS, Windows, macOS, Jetson, Raspberry Pi, and RK3399, along with some supporting tools for Android and iOS. Depth of coverage varies by platform, and the guides state the boundaries of each.
 
-项目介绍提供中英文两版；技能正文与主题参考资料目前以中文编写。
+## Features
 
-## 开始使用
+- **Agent-oriented skill.** The skill is packaged as a `SKILL.md` entry point with an accompanying `agents/openai.yaml`, so compatible agents can load and invoke it.
+- **Platform-aware guidance.** The agent is directed to determine the target OS, architecture, and dependency versions before deciding whether a recorded experience applies.
+- **Topic reference files.** Deployment knowledge is split into six focused reference documents that can be read offline.
+- **Traceable sources.** A [source index](.agents/skills/cv-deploy/references/source-index.md) links to 119 engineering text sources, including original notes, scripts, and configuration files.
+- **Scoped execution.** Requests can be limited to planning only, such as generating an offline deployment plan and configuration files without running installation or verification steps.
+- **Preserved context.** Historical version combinations are kept as applicability clues rather than as silent defaults. Personal paths, addresses, and credentials from the source material are not used as default configuration.
+- **Bilingual project overview.** The project description is available in Chinese and English. The skill body and topic references are currently written in Chinese.
 
-### 在本项目使用
+## Quick start and installation
 
-技能已安装在 [`.agents/skills/cv-deploy/`](.agents/skills/cv-deploy/SKILL.md)。在支持该目录的 agent 中打开本仓库后调用：
+### Using the skill in this repository
+
+The installed skill lives at [`.agents/skills/cv-deploy/`](.agents/skills/cv-deploy/SKILL.md). Open this repository in an agent that reads that directory, then invoke the skill by name.
+
+### Installing the skill into another project
+
+Before installing, check whether `.agents/skills/cv-deploy` already exists in the target project root. If it does, compare it with the source directory `cv-deployment-skills/cv-deploy` and merge changes manually so local edits are kept.
+
+For a first-time install only, run the following from the target project root. Replace the source path with the real location of your clone and keep the double quotes so paths with spaces work.
+
+```sh
+mkdir -p .agents/skills &&
+    mkdir .agents/skills/cv-deploy &&
+    cp -R "/path/to/vision-pipeline-kit/cv-deployment-skills/cv-deploy/." .agents/skills/cv-deploy/
+```
+
+If the `cp` step fails, do not simply re-run the block, because the `mkdir` will stop on the directory that already exists. Confirm that `.agents/skills/cv-deploy` was created by this failed first install, move it out of `.agents/skills` to a backup path that does not yet exist, fix the cause of the copy failure, and run the full block again from the project root. If you cannot confirm where the directory came from, use the comparison-and-merge approach described above.
+
+Other agents can use the skill by placing the whole `cv-deploy` directory in their supported skill location, or by reading `SKILL.md` directly. The reference files ship with the skill and can be read offline.
+
+## Usage
+
+Invoke the skill with `$cv-deploy` followed by a task description. Examples taken from the project documentation:
 
 ```text
 $cv-deploy 根据现有 CMake 配置，在 Ubuntu 上编译项目需要的 OpenCV 和 FFmpeg。
 ```
-
-也可以从一个具体问题开始：
 
 ```text
 $cv-deploy 排查 Jetson 上 RTSP 能连接但不能解码的问题，保留当前 JetPack。
@@ -65,42 +94,92 @@ $cv-deploy 把现有 WVP 和 ZLMediaKit 配置成服务，保留当前端口和�
 $cv-deploy 只生成离线部署方案和配置文件，本次不执行安装或验证。
 ```
 
-### 安装到其他项目
+The first example is a build task, the second a troubleshooting task, the third a service configuration task, and the last a planning-only request. The skill description is in Chinese, so prompts in Chinese match the documentation most closely.
 
-下载本仓库后，先在**目标项目根目录**检查 `.agents/skills/cv-deploy` 是否已存在。如果已有安装，将其与下载的 `cv-deployment-skills/cv-deploy` 目录进行比较，保留本地修改并按需合并更新。
+When maintaining or extending the skill, keep these points in mind:
 
-仅在首次安装时执行以下命令。将仓库路径替换为实际路径，并保留双引号以支持含空格的路径。只有成功新建技能目录后才会复制文件。
+- Include the platform, version, observed symptom, and relevant logs in the request. The guides are organized around those details.
+- State explicitly when a task should not execute commands, such as planning-only requests.
+- Keep existing working configuration (for example, a current JetPack version or port layout) by naming it in the request.
 
-```sh
-mkdir -p .agents/skills &&
-    mkdir .agents/skills/cv-deploy &&
-    cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy/." .agents/skills/cv-deploy/
-```
-
-如果 `cp` 失败，直接重试会停在 `mkdir`，因为目标目录已存在。确认 `.agents/skills/cv-deploy` 是本次失败的首次安装新建的目录后，将整个目录移到 `.agents/skills` 之外一个尚不存在的备份路径。修正源路径或其他复制失败原因，再从目标项目根目录重新执行整段命令。如果无法确认目录来源，按上文已有安装的方式比较并合并。
-
-其他 agent 可将整个 `cv-deploy` 目录放入其支持的技能位置，或直接读取 `SKILL.md`。主题参考资料随技能分发，可以离线阅读。
-
-## 工程经验来自哪里
-
-- **原始经验仓库：[LMIXR/helpfile](https://github.com/LMIXR/helpfile)**。
-- [来源索引](cv-deployment-skills/cv-deploy/references/source-index.md) 收录 **119 个工程文本来源链接**，可追溯原始笔记、脚本与配置。
-- 原文中的个人路径、地址和口令未作为技能默认配置；旧版本组合保留为适用线索。
-
-当前版本完成了经验整理与技能封装，尚未进行跨平台运行验收。实际使用时，执行范围与验证深度由任务要求决定。
-
-## 仓库结构
+## Project structure
 
 ```text
 .agents/skills/
-├── cv-deploy/                 项目安装版本
-└── canvas-design/             项目封面设计工具
+├── cv-deploy/                 installed copy of the skill
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/            platform, build, video, deployment, services, tools, sources
+└── canvas-design/             cover design skill, with bundled fonts and their licenses
 cv-deployment-skills/
-├── README.md                  维护说明
-└── cv-deploy/                 技能源文件与主题资料
+├── README.md                  maintenance notes
+└── cv-deploy/                 skill source files and topic references
 docs/
-├── assets/                    GitHub 封面
-└── design/                    视觉设计理念与来源
+├── agents/                    agent configuration notes (domain, issue tracker, triage labels)
+├── assets/                    cover image
+└── design/                    cover design philosophy and sources
+AGENTS.md
+README.md
 ```
 
-维护 `cv-deployment-skills/cv-deploy/` 后，将变更同步到项目安装版本。欢迎在 [Issues](https://github.com/LMIXR/CV_Deployment_skill/issues) 补充真实部署场景，附上平台、版本、现象和相关日志，便于把新经验整理为可复用的指导。
+The installed copy in `.agents/skills/` and the source copy in `cv-deployment-skills/` must stay in sync. The source directory is where edits are made.
+
+<details>
+<summary>Full list of bundled canvas-design fonts</summary>
+
+The `.agents/skills/canvas-design/canvas-fonts/` directory contains font files together with their OFL license notices, including Arsenal SC, Big Shoulders, Boldonse, Bricolage Grotesque, Crimson Pro, DM Mono, Erica One, Geist Mono, Gloock, IBM Plex Mono and Serif, Instrument Sans and Serif, Italiana, JetBrains Mono, Jura, Libre Baskerville, Lora, National Park, Nothing You Could Do, Outfit, Pixelify Sans, Poiret One, Red Hat Mono, Silkscreen, Smooch Sans, Tektur, Work Sans, and Young Serif. Each family ships its own `*-OFL.txt` file alongside the `.ttf` files.
+
+</details>
+
+## Development
+
+There is no build system or package manifest in this repository. Development consists of editing Markdown and skill files, then checking that the installed copy matches the source.
+
+Clone the repository:
+
+```sh
+git clone https://github.com/Oscar-M-Quintana/vision-pipeline-kit.git
+cd vision-pipeline-kit
+```
+
+Edit skill content under `cv-deployment-skills/cv-deploy/`, then compare it with the installed copy:
+
+```sh
+diff -r cv-deployment-skills/cv-deploy .agents/skills/cv-deploy
+```
+
+Copy the changed files into `.agents/skills/cv-deploy/` so the installed version reflects the update. Keep local changes in the installed copy and merge them back deliberately rather than overwriting them.
+
+Before submitting a change, review the diff and confirm that:
+
+- Reference content still matches the sources listed in `references/source-index.md`.
+- No personal paths, addresses, or credentials appear in default configuration.
+- Platform-specific guidance states the platform and version it applies to.
+
+The project notes that the current version has been organized and packaged as a skill but has not yet been validated across all platforms. Treat commands from the references as starting points that need verification on the target system.
+
+## Contributing
+
+Contributions are welcome, especially real deployment scenarios that can be turned into reusable guidance. Useful reports include the platform, software versions, the observed symptom, and relevant logs.
+
+To contribute:
+
+```sh
+git clone https://github.com/Oscar-M-Quintana/vision-pipeline-kit.git
+cd vision-pipeline-kit
+git checkout -b my-change
+# edit files under cv-deployment-skills/cv-deploy/ and sync .agents/skills/cv-deploy/
+git add -A
+git commit -m "Describe the change"
+git push -u origin my-change
+```
+
+Open an issue to report a deployment case or discuss a change: https://github.com/Oscar-M-Quintana/vision-pipeline-kit/issues
+
+## License
+
+No top-level `LICENSE` file is included in this repository, so no license is granted by this README. The bundled `canvas-design` skill ships a `LICENSE.txt`, and each font family under `canvas-fonts/` includes its own SIL Open Font License notice. Check those files for their terms before reuse.
+
+## Provenance and credits
+
+This project is derived from **LMIXR/CV_
